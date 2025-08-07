@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  # Simple Authentication App
+  auth_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nurui_auth_simple
+    restart: unless-stopped
+    ports:
+      - "3100:3000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./logs:/app/logs
+
+volumes: {}
+networks: {}

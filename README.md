@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simple Docker Setup for NurUI Authentication POC
 
-## Getting Started
+This is a simplified Docker setup for quickly deploying your authentication project as a proof of concept.
 
-First, run the development server:
+## Quick Start
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. **Build and run:**
+   ```bash
+   chmod +x deploy.sh
+   ./deploy.sh
+   ```
+
+2. **Access your app:**
+   ```
+   http://localhost:3000
+   ```
+
+## What's Included
+
+- **Simple Dockerfile** - Just builds and runs your Next.js app
+- **Basic docker-compose.yml** - Single container setup
+- **Deploy script** - One-command deployment
+
+## Files Structure
+
+```
+authentication/
+├── Dockerfile              # Simple container setup
+├── docker-compose.yml      # Single service compose
+├── deploy.sh               # Deployment script
+├── .dockerignore           # What to exclude from container
+└── your existing app files
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Deploy
+./deploy.sh
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# View logs
+docker-compose logs -f auth_app
 
-## Learn More
+# Stop
+docker-compose down
 
-To learn more about Next.js, take a look at the following resources:
+# Restart
+docker-compose restart
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## For Production
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+When you're ready for production, you can add:
+- Database (PostgreSQL/MySQL)
+- Redis for sessions
+- Nginx reverse proxy
+- SSL certificates
+- Environment variables
+- Health checks
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+But for now, this simple setup gets your POC running quickly! 🚀
